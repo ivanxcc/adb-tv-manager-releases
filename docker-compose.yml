@@ -19,6 +19,10 @@ services:
       # Database, uploaded APKs, previews and the ADB RSA key (adbkey/adbkey.pub).
       # Keep this volume and the TVs never ask for authorization again.
       - tv-manager-data:/data
+      # Lets Settings → Updates install an update file or a new release from the
+      # browser (the container swaps itself and rolls back on failure).
+      # Remove this line if you only want Watchtower / manual updates.
+      - /var/run/docker.sock:/var/run/docker.sock
     labels:
       - com.centurylinklabs.watchtower.enable=true
     mem_limit: 512m
